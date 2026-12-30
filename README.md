@@ -43,7 +43,7 @@ Rules:
 | "I took the whole strip" | Emergency advice |
 
 ## Demo
-Live bot: (add your Botpress share link)
+Live bot:  https://sridurgaa1010-lgtm.github.io/LabelLens/
 
 ## Limitations
 May misread small or curved text and can make mistakes. It does not verify products or replace a professional.

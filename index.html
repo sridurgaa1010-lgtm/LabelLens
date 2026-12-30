@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LabelLens: understand your labels</title>
+<link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: #F1F5F9;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at 10% 15%, #137A72 0, transparent 45%),
+      radial-gradient(circle at 92% 55%, #5B25A8 0, transparent 50%),
+      radial-gradient(circle at 30% 100%, #0E4F6E 0, transparent 40%),
+      #070B1F;
+    background-attachment: fixed;
+  }
+  main {
+    max-width: 1040px; margin: auto; padding: 32px 20px;
+    display: grid; grid-template-columns: 1fr 440px; gap: 48px; align-items: center;
+    min-height: 100vh;
+  }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); margin: 0 0 12px; letter-spacing: -0.03em; }
+  .tag { font-size: 1.35rem; color: #5EEAD4; margin: 0 0 24px; }
+  p, li { line-height: 1.6; color: #D6DEEB; }
+  ol { padding-left: 20px; }
+  .note { font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px; }
+  .chat {
+    background: #fff; color: #111; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 0 60px rgba(94,234,212,0.3), 0 0 120px rgba(109,40,217,0.35);
+  }
+  #edge-chat { height: 620px; }
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>LabelLens</h1>
+    <p class="tag">Snap a label, understand it.</p>
+    <ol>
+      <li>Upload a photo of a medicine or skincare label, or type its words.</li>
+      <li>Read what it says in simple language.</li>
+      <li>Ask a pharmacist or doctor before making health decisions.</li>
+    </ol>
+    <p class="note">This is an AI assistant and can make mistakes. It is not medical advice. Do not upload photos showing names or other personal details. In an emergency, call 112.</p>
+  </section>
+  <div class="chat"><div id="edge-chat"></div></div>
+</main>
+<script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+<script>
+  fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/32d1697b-f465-4f39-890e-67a4d26018f6/config")
+    .then((res) => res.json())
+    .then(({ webchat }) =>
+      VdkEdgeWebchat.mount({ ...webchat, mode: "embed", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "32d1697b-f465-4f39-890e-67a4d26018f6", target: document.getElementById("edge-chat") })
+    )
+    .catch(() => {
+      document.getElementById("edge-chat").textContent = "The chat could not load. Check your internet connection and refresh the page.";
+    });
+</script>
+</body>
+</html>
